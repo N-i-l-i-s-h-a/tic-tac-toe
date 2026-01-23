@@ -3,22 +3,26 @@ function Gameboard(){
     for(let row = 0; row < 3; row++){
         board[row] = [];
         for(let col = 0; col < 3; col++){
-            board[row][col] = null;
+            board[row][col] = '...';
         }
     }
 
-    const getBoard = () => console.log(board);
+    const getBoard = () => board;
 
     const mark = (row, column, player) => {
-        if(row < 3 && row >= 0 && column >= 0 && column < 3){
+        if(row < 3 && row >= 0 && column >= 0 && column < 3 && board[row][column] === '...'){
             board[row][column] = player.symbol;
+            return true;
         }
-    }
+        else{
+            return false;
+        }
+    };
 
     return{
         getBoard,
         mark
-    }
+    };
 }
 
 function Game(){
@@ -35,23 +39,39 @@ function Game(){
             streak: 0
         }
     ]
+
     let activeplayer = players[0];
     
     const getActive = () => activeplayer;
 
     const switchPlayer = () => {
         activeplayer = (activeplayer === players[0]) ? players[1] : players[0];
-    }
+    };
 
     const printRound = () => {
-        board.getBoard;
+        console.log(board.getBoard());
         console.log(`${getActive().name}'s turn : `);
-    }
+    };
 
     const playTurn = (row, col) => {
-        console.log(`Player ${getActive().name} marks the board : `);
-        board.mark(row, col, getActive());
-        switchPlayer();
-        printRound();
+        console.log(`Player ${getActive().name} attempting move at [${row}, ${col}]...`);
+
+        if (board.mark(row, col, getActive())) {
+            console.log("Move successful!");
+            switchPlayer();
+            printRound();
+        } 
+        else {
+            console.log("Invalid move! Spot taken or out of bounds. Try again.");
+            printRound();
+        }
+    };
+
+    printRound();
+
+    return{
+        playTurn,
+        getActive
     };
 }
+const game = Game();
