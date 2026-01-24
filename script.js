@@ -53,11 +53,34 @@ function Game(){
         console.log(`${getActive().name}'s turn : `);
     };
 
+    const checkWin = (symbol) => {
+        for(let r = 0; r < 3; r++){
+            let streakr = 0, streakc = 0;
+            for(let c = 0; c < 3; c++){
+                if(board.getBoard()[r][c] === symbol){
+                    streakr++;
+                }
+                if(board.getBoard()[c][r] === symbol){
+                    streakc++;
+                }
+            }
+            if(streakr === 3 || streakc === 3)    return true;
+        }
+        if(board.getBoard()[0][0] === board.getBoard()[1][1] === board.getBoard()[2][2] === symbol|| board.getBoard()[0][2] === board.getBoard()[1][1] === board.getBoard()[2][0] === symbol){
+            return true;
+        }
+        return false;
+    }
+
     const playTurn = (row, col) => {
         console.log(`Player ${getActive().name} attempting move at [${row}, ${col}]...`);
 
         if (board.mark(row, col, getActive())) {
             console.log("Move successful!");
+            if(checkWin(getActive().symbol)){
+                console.log(`${activeplayer.name} won!`);
+                return;
+            }
             switchPlayer();
             printRound();
         } 
