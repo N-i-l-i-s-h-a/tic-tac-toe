@@ -30,13 +30,11 @@ function Game(){
     const players = [
         {
             name: 'P1',
-            symbol: 'X',
-            streak: 0
+            symbol: 'X'
         },
         {
             name: 'P2',
-            symbol: 'O',
-            streak: 0
+            symbol: 'O'
         }
     ]
 
@@ -66,7 +64,6 @@ function Game(){
             }
             if(streakr === 3 || streakc === 3)    return true;
         }
-        // does not work
         if((board.getBoard()[0][0] === board.getBoard()[1][1] && board.getBoard()[1][1] === board.getBoard()[2][2] && board.getBoard()[1][1] === symbol) || (board.getBoard()[0][2] === board.getBoard()[1][1] && board.getBoard()[1][1] === board.getBoard()[2][0] && board.getBoard()[1][1] === symbol)){
             return true;
         }
