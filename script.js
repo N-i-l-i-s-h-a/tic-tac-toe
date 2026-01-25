@@ -1,11 +1,15 @@
 function Gameboard(){
+
     const board = [];
-    for(let row = 0; row < 3; row++){
-        board[row] = [];
-        for(let col = 0; col < 3; col++){
-            board[row][col] = '...';
+
+    const newBoard = () => {
+        for(let row = 0; row < 3; row++){
+            board[row] = [];
+            for(let col = 0; col < 3; col++){
+                board[row][col] = '...';
+            }
         }
-    }
+    };
 
     const getBoard = () => board;
 
@@ -21,12 +25,16 @@ function Gameboard(){
 
     return{
         getBoard,
-        mark
+        mark,
+        newBoard
     };
 }
 
 function Game(){
+
     const board = Gameboard();
+    board.newBoard();
+
     const players = [
         {
             name: 'P1',
@@ -62,9 +70,16 @@ function Game(){
                     streakc++;
                 }
             }
-            if(streakr === 3 || streakc === 3)    return true;
+            if(streakr === 3 || streakc === 3) {   
+                return true;
+            }
         }
-        if((board.getBoard()[0][0] === board.getBoard()[1][1] && board.getBoard()[1][1] === board.getBoard()[2][2] && board.getBoard()[1][1] === symbol) || (board.getBoard()[0][2] === board.getBoard()[1][1] && board.getBoard()[1][1] === board.getBoard()[2][0] && board.getBoard()[1][1] === symbol)){
+        if((board.getBoard()[0][0] === board.getBoard()[1][1] &&
+            board.getBoard()[1][1] === board.getBoard()[2][2] && 
+            board.getBoard()[1][1] === symbol) || 
+            (board.getBoard()[0][2] === board.getBoard()[1][1] && 
+            board.getBoard()[1][1] === board.getBoard()[2][0] && 
+            board.getBoard()[1][1] === symbol)){
             return true;
         }
         return false;
@@ -75,7 +90,7 @@ function Game(){
         if (board.mark(row, col, getActive())) {
             if(checkWin(getActive().symbol)){
                 console.log(`${activeplayer.name} won!`);
-                return;
+                return;     // add "quit" or "play again" options here
             }
             switchPlayer();
             printRound();
@@ -93,4 +108,5 @@ function Game(){
         getActive
     };
 }
+
 const game = Game();
