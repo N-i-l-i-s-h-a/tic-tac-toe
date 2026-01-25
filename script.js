@@ -62,13 +62,14 @@ function Game(){
     };
 
     const checkWin = (symbol) => {
+        const boardArray = board.getBoard();
         for(let r = 0; r < 3; r++){
             let streakr = 0, streakc = 0;
             for(let c = 0; c < 3; c++){
-                if(board.getBoard()[r][c] === symbol){
+                if(boardArray[r][c] === symbol){
                     streakr++;
                 }
-                if(board.getBoard()[c][r] === symbol){
+                if(boardArray[c][r] === symbol){
                     streakc++;
                 }
             }
@@ -76,15 +77,26 @@ function Game(){
                 return true;
             }
         }
-        if((board.getBoard()[0][0] === board.getBoard()[1][1] &&
-            board.getBoard()[1][1] === board.getBoard()[2][2] && 
-            board.getBoard()[1][1] === symbol) || 
-            (board.getBoard()[0][2] === board.getBoard()[1][1] && 
-            board.getBoard()[1][1] === board.getBoard()[2][0] && 
-            board.getBoard()[1][1] === symbol)){
+        if((boardArray[0][0] === boardArray[1][1] &&
+            boardArray[1][1] === boardArray[2][2] && 
+            boardArray[1][1] === symbol) || 
+            (boardArray[0][2] === boardArray[1][1] && 
+            boardArray[1][1] === boardArray[2][0] && 
+            boardArray[1][1] === symbol)){
             return true;
         }
         return false;
+    }
+
+    const checkTie = () => {
+        for(let r = 0; r < 3; r++){
+            for(let c = 0; c < 3; c++){
+                if(board.getBoard()[r][c] === '...'){
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 
     const exit = () => {
@@ -98,16 +110,20 @@ function Game(){
     }
 
     const playTurn = (row, col) => {
-
         if (board.mark(row, col, getActive())) {
             if(checkWin(getActive().symbol)){
                 winner = getActive();
                 console.log(`${activeplayer.name} won!`);
                 console.log("Would you exit() or playAgain()?");
-                return;
             }
-            switchPlayer();
-            printRound();
+            else if(checkTie()){
+                console.log("It's a tie!");
+                console.log("Would you exit() or playAgain()?");
+            }
+            else{
+                switchPlayer();
+                printRound();
+            }
         } 
         else {
             console.log("Invalid move! Spot taken or out of bounds. Try again.");
