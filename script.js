@@ -47,6 +47,8 @@ function Game(){
     ]
 
     let activeplayer = players[0];
+
+    let winner = players[0];
     
     const getActive = () => activeplayer;
 
@@ -85,12 +87,24 @@ function Game(){
         return false;
     }
 
+    const exit = () => {
+        return;
+    }
+
+    const playAgain = () => {
+        board.newBoard();
+        activeplayer = winner;
+        printRound();
+    }
+
     const playTurn = (row, col) => {
 
         if (board.mark(row, col, getActive())) {
             if(checkWin(getActive().symbol)){
+                winner = getActive();
                 console.log(`${activeplayer.name} won!`);
-                return;     // add "quit" or "play again" options here
+                console.log("Would you exit() or playAgain()?");
+                return;
             }
             switchPlayer();
             printRound();
@@ -105,7 +119,8 @@ function Game(){
 
     return{
         playTurn,
-        getActive
+        exit,
+        playAgain
     };
 }
 
