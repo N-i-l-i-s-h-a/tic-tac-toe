@@ -114,6 +114,7 @@ function GameController() {
 
     const playTurn = (row, col) => {
         if (board.mark(row, col, getActive())) {
+            start.markBoard(row, col, getActive().symbol);
             if(checkWin(getActive().symbol)){
                 winner = getActive();
                 console.log(`${activeplayer.name} won!`);
@@ -162,14 +163,23 @@ function GameDOM(){
     gameboard.addEventListener('click', (event) => {
         const clickedCell = event.target;
         if (clickedCell.classList.contains('cell')) {
-        
             const row = clickedCell.dataset.x;
             const col = clickedCell.dataset.y;
-        
-           game.playTurn(row, col);
+            game.playTurn(row, col);
         }
     });
     document.body.appendChild(gameboard);
+    const markBoard = (row, col, symbol) => {
+        const cells = document.querySelectorAll('.cell');
+        for(const cell of cells){
+            if(cell.dataset.x === row && cell.dataset.y === col){
+                cell.textContent = `${symbol}`;
+            }
+        }
+    }
+    return{
+        markBoard
+    };
 }
 
-const startGame = GameDOM();
+const start = GameDOM();
