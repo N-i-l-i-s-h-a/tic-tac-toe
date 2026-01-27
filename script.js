@@ -118,11 +118,12 @@ function GameController() {
             if(checkWin(getActive().symbol)){
                 winner = getActive();
                 console.log(`${activeplayer.name} won!`);
-                start.displayWinner(winner.name);
+                start.displayResult(winner.name);
                 console.log("Would you exit() or playAgain()?");
             }
             else if(checkTie()){
                 console.log("It's a tie!");
+                start.displayResult();
                 console.log("Would you exit() or playAgain()?");
             }
             else{
@@ -178,15 +179,20 @@ function GameDOM(){
             }
         }
     }
-    const displayWinner = (winner) => {
+    const displayResult = (winner = 'Tie') => {
         const result = document.createElement('div');
         result.classList.add('result');
-        result.textContent = `${winner} WON!`;
+        if(winner === 'Tie'){
+            result.textContent = `It's a tie!`;
+        }
+        else{
+            result.textContent = `${winner} won!`;
+        }
         document.body.appendChild(result);
     }
     return{
         markBoard,
-        displayWinner
+        displayResult
     };
 }
 
