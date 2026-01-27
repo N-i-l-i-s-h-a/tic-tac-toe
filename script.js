@@ -1,8 +1,9 @@
+// Factory function for Gameboard object that reveals three functions- resetBoard, getBoard and mark
 function Gameboard(){
 
     const board = [];
 
-    const newBoard = () => {
+    const resetBoard = () => {
         for(let row = 0; row < 3; row++){
             board[row] = [];
             for(let col = 0; col < 3; col++){
@@ -24,16 +25,18 @@ function Gameboard(){
     };
 
     return{
+        resetBoard,
         getBoard,
-        mark,
-        newBoard
+        mark
     };
 }
 
-function Game(){
+//Function Game contains game logic such as playing turn, switching player, checking for win/tie, exit and play again.
+//Exposed functions are playTurn, exit and playAgain,
+function GameController() {
 
     const board = Gameboard();
-    board.newBoard();
+    board.resetBoard();
 
     const players = [
         {
@@ -104,7 +107,7 @@ function Game(){
     }
 
     const playAgain = () => {
-        board.newBoard();
+        board.resetBoard();
         activeplayer = winner;
         printRound();
     }
@@ -138,6 +141,35 @@ function Game(){
         exit,
         playAgain
     };
+};
+
+function GameDOM(){
+    const game = GameController();
+    const gameboard = document.createElement('div');
+    gameboard.classList.add('gameboard');
+    for(let i = 0; i < 3; i++){
+        const row = document.createElement('div');
+        row.classList.add('row');
+        for(let j = 0; j < 3; j++){
+            const cell = document.createElement('div');
+            cell.dataset.x = i;
+            cell.dataset.y = j;
+            cell.classList.add('cell');
+            row.appendChild(cell);
+        }
+        gameboard.appendChild(row);
+    }
+    gameboard.addEventListener('click', (event) => {
+        const clickedCell = event.target;
+        if (clickedCell.classList.contains('cell')) {
+        
+            const row = clickedCell.dataset.x;
+            const col = clickedCell.dataset.y;
+        
+           game.playTurn(row, col);
+        }
+    });
+    document.body.appendChild(gameboard);
 }
 
-const game = Game();
+const startGame = GameDOM();
