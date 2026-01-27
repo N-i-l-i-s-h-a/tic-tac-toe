@@ -10,4 +10,4 @@ This is a simple web-based Tic Tac Toe game, created as an assignment under The 
 - Reset functionality, triggered on click, to start a new game  
 
 ## Link
-[Tic Tac Toe](https://github.com/N-i-l-i-s-h-a/tic-tac-toe)
+[Tic Tac Toe](https://n-i-l-i-s-h-a.github.io/tic-tac-toe/)
