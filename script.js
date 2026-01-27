@@ -146,7 +146,9 @@ function GameController() {
     };
 };
 
+//This factory function interacts with the DOM directly manipulating UI and rendering assets when the page loads
 function GameDOM(){
+
     const game = GameController();
     const gameboard = document.createElement('div');
     gameboard.classList.add('gameboard');
@@ -162,6 +164,7 @@ function GameDOM(){
         }
         gameboard.appendChild(row);
     }
+
     gameboard.addEventListener('click', (event) => {
         const clickedCell = event.target;
         if (clickedCell.classList.contains('cell')) {
@@ -170,6 +173,7 @@ function GameDOM(){
             game.playTurn(row, col);
         }
     });
+
     document.body.appendChild(gameboard);
     const markBoard = (row, col, symbol) => {
         const cells = document.querySelectorAll('.cell');
@@ -179,6 +183,7 @@ function GameDOM(){
             }
         }
     }
+
     const displayResult = (winner = 'Tie') => {
         const result = document.createElement('div');
         result.classList.add('result');
@@ -189,7 +194,16 @@ function GameDOM(){
             result.textContent = `${winner} won!`;
         }
         document.body.appendChild(result);
+        result.addEventListener('click', () => {
+            const cells = document.querySelectorAll('.cell');
+            for(const cell of cells){
+                cell.textContent = '';
+            }
+            result.remove();
+            game.playAgain();
+        });
     }
+
     return{
         markBoard,
         displayResult
